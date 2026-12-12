@@ -1,4 +1,4 @@
-# 轻量日程手机版 1.26.0
+# 轻量日程手机版 1.27.0
 
 https://jcmaxwell-afk.github.io/qingliang-schedule-mobile/
 
