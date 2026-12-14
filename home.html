@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轻量日程 ｜ Windows 与手机端下载</title>
+<meta name="description" content="在电脑和手机上整理待办、记录备忘、查看日程。下载 Windows 版，或将轻量日程添加到手机主屏幕。">
+<link rel="icon" href="./pwa-192x192.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#293f3b;--sub:#526b66;--sage:#426b60;--line:#dce3dc}
+body{margin:0;background:#fafaf6;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,footer,.brand,nav,.action,.controls,.row,.top,.tools{display:flex;align-items:center}
+header,footer,.top{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:700;gap:12px}
+.brand img{width:42px;border-radius:24%;box-shadow:0 0 0 1px #26332d12}
+a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+a:hover{color:#365b9b}
+button{border:0;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+nav{gap:34px;font-size:15px}
+nav a:last-child{display:flex;align-items:center;gap:6px;font-weight:600}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(54px,8vw,100px) 0}
+h1{letter-spacing:-.045em;font-size:clamp(44px,4.6vw,66px);line-height:1.26;margin:18px 0 22px}
+.eyebrow,small,#status,footer{font-size:14px;color:var(--sub)}
+.eyebrow{display:flex;gap:6px;align-items:center;font-weight:600}
+.eyebrow i,.lights i{display:block;width:9px;height:9px;background:#bd8174;border-radius:50%}
+i:nth-child(2){background:#7a99a3}i:nth-child(3){background:#889c7b}i:nth-child(4){background:#b39c61;margin-right:7px}
+h1 span{color:var(--sage);position:relative;white-space:nowrap}
+h1 svg{position:absolute;width:100%;height:14px;left:0;bottom:-10px;stroke:#d6bd86;stroke-width:4px}
+p{color:var(--sub);margin:0}
+.intro{font-size:17px;line-height:1.9}
+.controls{gap:12px;flex-wrap:wrap;margin-top:32px}
+.action{padding:0 21px;justify-content:center;gap:10px;border-radius:14px;height:54px;background:var(--sage);color:white;font-size:16px;font-weight:600;transition:background .18s}
+.action:hover{background:#34554a;color:white}
+.action:disabled{cursor:progress;opacity:.75}
+.secondary{background:#fff;border:1px solid #cbd9d3;color:var(--sage)}
+.secondary:hover{color:var(--ink);background:#e6efe9}
+#status{margin-top:14px;min-height:24px}
+.art{isolation:isolate;position:relative;padding:44px 10% 54px 6%;background:linear-gradient(140deg,#e5ebe4,#edf0e7 65%,#f1ead9);border-radius:30px}
+.art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#738d792d .7px,transparent .9px) 0 0/16px 16px}
+.paper{background:#fdfdfa;border:1px solid #fff;border-radius:21px;padding:24px;box-shadow:0 20px 48px #30473519,0 3px 5px #25342808}
+.top{font-size:19px;margin-bottom:19px}
+.tools{gap:15px;color:#778981}
+.row{border:1px solid #e2e7e3;gap:13px;border-radius:12px;width:100%;padding:12px 14px;text-align:left;margin-top:9px;background:#fff;font-size:15px;font-weight:500}
+.row:before{content:"";height:31px;width:4px;background:var(--color);border-radius:4px}
+.row svg{border:1.5px solid #c6d2cc;width:23px;height:23px;padding:2px;border-radius:50%;stroke:transparent}
+.row:hover svg{border-color:var(--sage)}
+.row small{display:block;color:#75837f;font-size:12px;margin-top:2px}
+.row em{color:var(--color);font-style:normal;margin-right:12px}
+.row[aria-pressed=true] svg{stroke:white;background:var(--sage);border-color:var(--sage)}
+.row[aria-pressed=true] span{text-decoration:line-through;color:#83958f}
+.quick{margin-top:20px;display:flex;align-items:center;gap:8px;color:#72827b;font-size:14px}
+.ball{position:absolute;right:6%;bottom:9%;padding:14px;background:var(--sage);color:white;border-radius:50%;display:grid;place-items:center;box-shadow:0 5px 14px #36574d2b}
+.ball svg{width:27px;height:27px}
+.ball b{position:absolute;top:-3px;right:-2px;background:#fff;color:var(--sage);border:1px solid #d7e1da;width:22px;text-align:center;border-radius:50%;font-size:13px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:40px 0 52px;border-top:1px solid var(--line)}
+h2{display:flex;gap:12px;align-items:center;font-size:19px;margin:0 0 12px}
+h2 svg{width:24px;height:24px;color:var(--sage)}
+.features p{font-size:15px;line-height:1.9}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;gap:10px;flex-wrap:wrap}
+@media(max-width:960px){.action{font-size:14px;padding:0 14px}.hero{grid-template-columns:50% 50%}.art{padding:25px}.paper{padding:15px}.row{padding:10px;gap:8px}.intro{font-size:15px}}
+@media(max-width:780px){header{height:70px}.brand{font-size:18px;gap:8px}.brand img{width:35px}nav{font-size:14px}nav a:first-child{display:none}.hero{display:block;text-align:center;padding:44px 0 34px}.eyebrow,.controls{justify-content:center}.controls{margin-top:23px;gap:9px}.art{max-width:510px;margin:30px auto 0;padding:22px 24px 27px 18px;border-radius:22px}.paper{border-radius:15px}.top{font-size:17px;margin-bottom:12px}.features{grid-template-columns:1fr;gap:24px;padding:30px 0}h2{font-size:17px;margin-bottom:6px}h1{font-size:clamp(37px,10vw,49px)}.action{min-height:48px;height:auto}.quick{margin-top:14px}.ball{bottom:5%;right:4%}#status{font-size:12px}.intro{font-size:15px}}
+@media(max-width:365px){.action{padding:0 10px;gap:5px;font-size:13px}.art{padding:14px}.row{font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="list" viewBox="0 0 24 24"><path d="m2 6 2 2 4-5m-6 14 2 2 4-5M12 6h10M12 17h10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M11 19h2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M5 4h10M20 10v9q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M10 12 20 2l2 2-10 10-3 1z"/></symbol>
+</svg>
+<header>
+<div class="brand"><img src="./pwa-192x192.png" alt="">轻量日程</div>
+<nav><a href="./download.html">手机安装指南</a><a href="./">打开网页版 <svg><use href="#arrow"/></svg></a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow"><i></i><i></i><i></i><i></i>轻量日程 <span id="version"></span></div>
+<h1>今天的安排，<br>一眼<span>就清楚。<svg viewBox="0 0 240 16" preserveAspectRatio="none"><path d="M4 12Q97 -3 229 8"/></svg></span></h1>
+<p class="intro">在电脑上安排任务，在手机上随手记。<br>登录同一账号，待办、日程和备忘录随你同步。</p>
+<div class="controls">
+<button id="win" class="action"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M2 3h9v8H2zm11 0h9v8h-9zM2 13h9v8H2zm11 0h9v8h-9z"/></svg>下载 Windows 版</button>
+<a class="action secondary" href="./download.html"><svg><use href="#phone"/></svg>安装到手机</a>
+</div>
+<p id="status" role="status">Windows x64　 /　 iPhone 与安卓可添加到主屏幕</p>
+</div>
+<div class="art" aria-label="待办任务交互示例">
+<div class="paper">
+<div class="top"><strong>待办任务</strong><div class="tools"><svg><use href="#note"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></div></div>
+<button class="row" aria-pressed="false" style="--color:#a35b56"><svg><use href="#check"/></svg><span>整理项目提案<small><em>工作</em>今天 10:00</small></span></button>
+<button class="row" aria-pressed="false" style="--color:#577987"><svg><use href="#check"/></svg><span>去图书馆还书<small><em>学习</em>今天 16:30</small></span></button>
+<button class="row" aria-pressed="true" style="--color:#68815b"><svg><use href="#check"/></svg><span>晨间散步<small><em>生活</em>今天 07:30</small></span></button>
+<div class="quick"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12h10m-5-5v10"/></svg>添加任务</div>
+</div>
+<div class="ball"><svg><use href="#list"/></svg><b>2</b></div>
+</div>
+</section>
+<section class="features">
+<div><h2><svg><use href="#list"/></svg>一句话添加任务</h2><p>输入“周五下午三点开会”，快速任务会自动识别日期和时间。</p></div>
+<div><h2><svg><use href="#note"/></svg>留在桌面的便签</h2><p>在 Windows 桌面直接打勾、写备忘录。收起后，悬浮球显示剩余待办数。</p></div>
+<div><h2><svg><use href="#phone"/></svg>手机上接着用</h2><p>在 Safari 或 Chrome 中添加到主屏幕，点图标就能打开，无需前往应用商店。</p></div>
+</section>
+</main>
+<footer><span>轻量日程</span><a href="./download.html">查看 iPhone 和安卓安装图示 ↗</a></footer>
+<script>
+const statusLine=document.querySelector('#status'),win=document.querySelector('#win');
+for(const row of document.querySelectorAll('.row')) row.onclick=()=>{
+  row.setAttribute('aria-pressed',String(row.getAttribute('aria-pressed')!=='true'));
+  document.querySelector('.ball b').textContent=document.querySelectorAll('.row[aria-pressed="false"]').length;
+};
+async function manifest(){
+ const response=await fetch('./windows/latest.json',{cache:'no-store'});
+ if(!response.ok)throw Error();
+ const data=await response.json();
+ if(!/^\d+\.\d+\.\d+$/.test(data.version)||!Number.isSafeInteger(data.count)||data.count<1||data.count>256||!Number.isSafeInteger(data.size)||data.size<1||data.size>300000000||!/^\w{64}$/.test(data.sha256))throw Error();
+ document.querySelector('#version').textContent='v'+data.version;
+ return data;
+}
+manifest().then(data=>{if(!win.disabled)statusLine.textContent='Windows x64　'+(data.size/1048576).toFixed(1)+' MB　 /　 iPhone 与安卓'}).catch(()=>{});
+win.onclick=async()=>{
+ win.disabled=true;
+ statusLine.textContent='正在获取最新版本…';
+ const controller=new AbortController();
+ try{
+  const data=await manifest(),parts=Array(data.count);
+  let next=0,received=0;
+  async function worker(){
+   while(next<data.count&&!controller.signal.aborted){
+    const i=next++;
+    for(let attempt=0;attempt<3;attempt++){
+     try{
+      const res=await fetch('./windows/'+data.version+'/'+i+'.bin',{signal:controller.signal,cache:attempt?'reload':'default'});
+      if(!res.ok)throw Error();
+      parts[i]=await res.arrayBuffer();
+      received+=parts[i].byteLength;
+      statusLine.textContent='正在下载 Windows 版　'+Math.floor(100*received/data.size)+'%';
+      break;
+     }catch(error){if(attempt===2||controller.signal.aborted)throw error}
+    }
+   }
+  }
+  await Promise.all(Array.from({length:4},worker));
+  statusLine.textContent='正在核对安装包…';
+  const blob=new Blob(parts,{type:'application/octet-stream'});
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!==data.sha256||blob.size!==data.size)throw Error('checksum');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='轻量日程-'+data.version+'-Windows-x64-安装包.exe';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  statusLine.textContent='校验通过，请在下载列表中打开安装包。';
+ }catch(error){
+  controller.abort();
+  statusLine.textContent=error.message==='checksum'?'校验失败，已停止保存。请刷新后重试。':'暂时无法下载，请检查网络后重试。';
+ }finally{win.disabled=false}
+};
+</script>
+</body>
+</html>

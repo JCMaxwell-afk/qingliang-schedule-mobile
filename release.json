@@ -1,7 +1,7 @@
 {
-  "version": "1.29.1-web",
-  "date": "2026-12-13",
-  "previous": "1.27.0",
-  "pcBaseline": "1.29.1",
+  "version": "2.0.0-web",
+  "date": "2026-12-14",
+  "previous": "1.29.1",
+  "pcBaseline": "2.0.0",
   "base": "/qingliang-schedule-mobile/"
 }
