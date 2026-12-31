@@ -64,6 +64,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;gap:10px;flex-wrap:w
 @media(max-width:960px){.action{font-size:14px;padding:0 14px}.hero{grid-template-columns:50% 50%}.art{padding:25px}.paper{padding:15px}.row{padding:10px;gap:8px}.intro{font-size:15px}}
 @media(max-width:780px){header{height:70px}.brand{font-size:18px;gap:8px}.brand img{width:35px}nav{font-size:14px}nav a:first-child{display:none}.hero{display:block;text-align:center;padding:44px 0 34px}.eyebrow,.controls{justify-content:center}.controls{margin-top:23px;gap:9px}.art{max-width:510px;margin:30px auto 0;padding:22px 24px 27px 18px;border-radius:22px}.paper{border-radius:15px}.top{font-size:17px;margin-bottom:12px}.features{grid-template-columns:1fr;gap:24px;padding:30px 0}h2{font-size:17px;margin-bottom:6px}h1{font-size:clamp(37px,10vw,49px)}.action{min-height:48px;height:auto}.quick{margin-top:14px}.ball{bottom:5%;right:4%}#status{font-size:12px}.intro{font-size:15px}}
 @media(max-width:365px){.action{padding:0 10px;gap:5px;font-size:13px}.art{padding:14px}.row{font-size:14px}}
+.hero .art{padding:14px 14px 0;border-radius:24px;overflow:hidden}
+.art img{width:100%;border-radius:15px;box-shadow:0 4px 20px #28483912}
+.art img:not([hidden]){display:block}
+.demo-nav{display:flex;justify-content:center}
+.demo-nav button{display:grid;place-items:center;width:35px;height:39px;border:none;background:transparent;cursor:pointer}
+.demo-nav button:before{content:"";width:9px;height:9px;border-radius:50%;background:#b9bebc}
+.demo-nav button[aria-pressed=true]:before{background:#606663}
 </style>
 </head>
 <body>
@@ -90,15 +97,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;gap:10px;flex-wrap:w
 </div>
 <p id="status" role="status">Windows x64　 /　 iPhone 与安卓可添加到主屏幕</p>
 </div>
-<div class="art" aria-label="待办任务交互示例">
-<div class="paper">
-<div class="top"><strong>待办任务</strong><div class="tools"><svg><use href="#note"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></div></div>
-<button class="row" aria-pressed="false" style="--color:#a35b56"><svg><use href="#check"/></svg><span>整理项目提案<small><em>工作</em>今天 10:00</small></span></button>
-<button class="row" aria-pressed="false" style="--color:#577987"><svg><use href="#check"/></svg><span>去图书馆还书<small><em>学习</em>今天 16:30</small></span></button>
-<button class="row" aria-pressed="true" style="--color:#68815b"><svg><use href="#check"/></svg><span>晨间散步<small><em>生活</em>今天 07:30</small></span></button>
-<div class="quick"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 12h10m-5-5v10"/></svg>添加任务</div>
-</div>
-<div class="ball"><svg><use href="#list"/></svg><b>2</b></div>
+<div class="art" role="region" aria-label="轻量日程实景轮播">
+<img src="./demo-tasks.png" alt="快速任务的时间轴与接下来的安排">
+<img src="./demo-memo.png" alt="备忘录列表与正文编辑器" hidden>
+<div class="demo-nav"><button aria-label="查看待办任务" aria-pressed="true"></button><button aria-label="查看备忘录" aria-pressed="false"></button></div>
 </div>
 </section>
 <section class="features">
@@ -110,10 +112,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;gap:10px;flex-wrap:w
 <footer><span>轻量日程</span><a href="./download.html">查看 iPhone 和安卓安装图示 ↗</a></footer>
 <script>
 const statusLine=document.querySelector('#status'),win=document.querySelector('#win');
-for(const row of document.querySelectorAll('.row')) row.onclick=()=>{
-  row.setAttribute('aria-pressed',String(row.getAttribute('aria-pressed')!=='true'));
-  document.querySelector('.ball b').textContent=document.querySelectorAll('.row[aria-pressed="false"]').length;
-};
+const art=document.querySelector('.art'),slides=art.querySelectorAll('img'),dots=art.querySelectorAll('button');
+function showSlide(i){slides.forEach((slide,k)=>{slide.hidden=k!==i;dots[k].setAttribute('aria-pressed',String(k===i))})}
+dots.forEach((dot,i)=>dot.onclick=()=>showSlide(i));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(!document.hidden&&!art.matches(':hover,:focus-within'))showSlide(slides[0].hidden?0:1)},6000);
 async function manifest(){
  const response=await fetch('./windows/latest.json',{cache:'no-store'});
  if(!response.ok)throw Error();
